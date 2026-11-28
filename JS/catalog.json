@@ -1,0 +1,172 @@
+[
+  {
+    "title": "Beelo",
+    "subtitle": "Business location intelligence",
+    "category": "Geospatial Analytics / Full-Stack AI",
+    "description": "A map-based platform for evaluating business locations. It scores competitors, demand signals, and market gaps within a selected radius, then uses retrieved evidence to explain its recommendations.",
+    "tags": ["FastAPI", "Next.js", "PostGIS", "Redis", "MapLibre", "RAG"],
+    "github": "https://github.com/rs-raghu/beelo"
+  },
+  {
+    "title": "SKYAssist",
+    "subtitle": "Offline passenger support assistant",
+    "category": "Local AI / Retrieval-Augmented Generation",
+    "description": "An offline assistant that answers passenger questions from locally stored airline guidance. It retrieves relevant passages with FAISS, generates answers using a local Ollama model, and shows source references for passengers to check.",
+    "tags": ["Python", "Streamlit", "LangChain", "FAISS", "Ollama", "RAG"],
+    "github": "https://github.com/rs-raghu/SkyAssist"
+  },
+  {
+    "title": "FlowState",
+    "subtitle": "Offline Android workflow builder",
+    "category": "Android / Workflow Automation",
+    "description": "An offline-first Android app for building personal automations with visual blocks. A native interpreter runs workflows on-device, and a simulator lets users step through branches, inspect variables, and preview effects.",
+    "tags": ["Kotlin", "Jetpack Compose", "Blockly", "Android"],
+    "github": "https://github.com/rs-raghu/FlowState"
+  },
+  {
+    "title": "EchoForge",
+    "subtitle": "AI lyric-video automation",
+    "category": "AI Automation / Media Engineering",
+    "description": "A media pipeline for sourcing songs, validating assets, synchronizing lyrics, rendering videos, and preparing YouTube uploads. Retry-safe stages and status tracking support reruns, and a custom web editor lets reviewers adjust lyric timing and layout before export.",
+    "tags": ["Python", "FastAPI", "SQLite", "FFmpeg"],
+    "github": "https://github.com/rs-raghu/EchoForge"
+  },
+  {
+    "title": "RFID Lecture Recorder",
+    "subtitle": "IoT AI transcription system",
+    "category": "IoT / AI Automation / Embedded Systems",
+    "description": "An ESP32 RFID-controlled recording system where authorized RFID cards start and stop lecture recording through a Flask server. Recordings are saved, transcribed with Whisper, and summarized with Gemini.",
+    "tags": [
+      "ESP32",
+      "Arduino C++",
+      "RFID",
+      "Flask",
+      "Python",
+      "Whisper",
+      "Gemini"
+    ],
+    "github": "https://github.com/rs-raghu/Lectro-AI"
+  },
+  {
+    "title": "Neural Debris Removal",
+    "subtitle": "Computer vision baseline",
+    "category": "Computer Vision / Kaggle / Model Unlearning",
+    "description": "A Detectron2 and RetinaNet notebook baseline for a model-unlearning challenge, including poisoned model loading, empty-label fine-tuning, 16-bit image handling, inference, and submission generation.",
+    "tags": [
+      "Python",
+      "Detectron2",
+      "RetinaNet",
+      "OpenCV",
+      "NumPy",
+      "Object Detection"
+    ],
+    "github": "https://github.com/rsraghu2528/neural-debris-removal"
+  },
+  {
+    "title": "Autonomous Tractor",
+    "subtitle": "RL-based navigation simulator",
+    "category": "Robotics / AI & ML / Reinforcement Learning",
+    "description": "A 2D autonomous agricultural tractor simulation with Ackermann steering, Pure Pursuit expert control, imitation learning, SAC reinforcement learning, obstacle detection, custom path drawing, and live Pygame visualization.",
+    "tags": [
+      "Python",
+      "Pygame",
+      "PyTorch",
+      "Gymnasium",
+      "Stable-Baselines3",
+      "SAC"
+    ],
+    "github": "https://github.com/rs-raghu/Autonomus-Navigation"
+  },
+  {
+    "title": "Coconut Layout Optimizer",
+    "subtitle": "Plantation planning tool",
+    "category": "Web Tools / Agricultural Planning",
+    "description": "A browser-based canvas tool for planning coconut plantation layouts with map upload, scale calibration, boundary drawing, obstacle marking, layout generation, spacing controls, rotation, and pattern selection.",
+    "tags": ["HTML", "CSS", "JavaScript", "Canvas API", "Agriculture"],
+    "github": "https://github.com/rs-raghu/coconut-fam"
+  },
+  {
+    "title": "Fitness Planner",
+    "subtitle": "Full-stack fitness platform",
+    "category": "Full-Stack Development / Web Applications",
+    "description": "A full-stack fitness planner with authentication, workout logs, meal logs, goals, exercise pools, food pools, and PostgreSQL-backed user tracking.",
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Sequelize",
+      "JWT",
+      "bcrypt"
+    ],
+    "github": "https://github.com/rs-raghu/ramp"
+  },
+  {
+    "title": "Disk Scheduling Simulator",
+    "subtitle": "OS algorithm visualizer",
+    "category": "Systems Coursework / Educational Tools",
+    "description": "An interactive browser simulator for disk scheduling algorithms with animated disk trace visualization, step controls, seek-time statistics, graphs, and PDF export.",
+    "tags": ["HTML", "CSS", "JavaScript", "Canvas API", "FCFS", "SSTF", "SCAN"],
+    "github": "https://github.com/rs-raghu/OS-Disk-Scheduling-Simulator"
+  },
+  {
+    "title": "Aether-AI",
+    "subtitle": "AI Figma design generator",
+    "category": "AI Tooling / Design Engineering",
+    "description": "A Gemini-powered Figma plugin prototype that converts natural-language project descriptions into design-system tokens such as colors, typography, and spacing, then creates reusable Figma styles.",
+    "tags": [
+      "TypeScript",
+      "JavaScript",
+      "Figma Plugin API",
+      "Gemini API",
+      "Node.js"
+    ],
+    "github": "https://github.com/rs-raghu/Aether-AI"
+  },
+  {
+    "title": "GitHub Profile README",
+    "subtitle": "Developer identity page",
+    "category": "Profile / Portfolio Support",
+    "description": "A GitHub profile repository for presenting developer identity, public links, technical interests, and project highlights.",
+    "tags": ["Markdown", "GitHub", "Profile README", "Developer Branding"],
+    "github": "https://github.com/rs-raghu/rs-raghu"
+  },
+  {
+    "title": "BirdCLEF 2026",
+    "subtitle": "Bioacoustic ML pipeline",
+    "category": "Deep Learning / Audio ML / Kaggle",
+    "description": "A Kaggle-oriented bird sound classification pipeline for multi-label bioacoustic prediction over soundscape windows, using SED attention pooling, multi-backbone modeling, TTA, calibration, and ensembling.",
+    "tags": [
+      "Python",
+      "PyTorch",
+      "Audio ML",
+      "EfficientNetV2",
+      "ConvNeXt",
+      "TTA"
+    ],
+    "github": "https://github.com/rsraghu2528/birdclef-2026"
+  },
+  {
+    "title": "Daily Grind Tracker",
+    "subtitle": "Personal OS dashboard",
+    "category": "Frontend Engineering / Productivity Tools",
+    "description": "A React and TypeScript personal productivity dashboard for tracking daily execution, study topics, project tasks, fitness routines, hydration, sleep, meditation, streaks, and focused work through a Pomodoro timer.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind",
+      "LocalStorage",
+      "Recharts"
+    ],
+    "github": "https://github.com/rs-raghu/daily-grind-tracker"
+  },
+  {
+    "title": "RaghuOS Portfolio",
+    "subtitle": "Interactive glass portfolio",
+    "category": "Portfolio / Frontend Development",
+    "description": "A desktop-inspired glassmorphism portfolio with draggable project icons, bottom dock shortcuts, project detail panels, background customization, GitHub links, and saved icon positions through localStorage.",
+    "tags": ["HTML", "CSS", "JavaScript", "Glassmorphism", "LocalStorage"],
+    "github": "https://github.com/rs-raghu/protfolio-1"
+  }
+]

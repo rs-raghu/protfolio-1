@@ -1,17 +1,19 @@
 :root {
   --background-image: url('../assets/background.jpg');
   --text: rgba(255, 255, 255, 0.96);
-  --text-soft: rgba(255, 255, 255, 0.72);
+  --text-soft: rgba(255, 255, 255, 0.8);
   --text-muted: rgba(255, 255, 255, 0.54);
-  --glass-bg: rgba(255, 255, 255, 0.12);
-  --glass-bg-strong: rgba(255, 255, 255, 0.18);
-  --glass-border: rgba(255, 255, 255, 0.28);
-  --shadow: 0 28px 90px rgba(0, 0, 0, 0.34);
-  --radius-xl: 34px;
-  --radius-lg: 24px;
-  --radius-md: 18px;
-  --font-main: 'Plus Jakarta Sans', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', Inter, sans-serif;
+  --glass-bg: rgba(25, 25, 25, 0.45); /* More translucent for iOS feel */
+  --glass-bg-strong: rgba(25, 25, 25, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  --radius-xl: 30px; /* iOS standard modal sheet curvature */
+  --radius-lg: 20px; /* Fixed iOS squircle pixel radius */
+  --radius-sm: 14px; /* Smaller squircle for dock */
+  --radius-md: 14px;
+  --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", "Inter", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Inter", sans-serif;
+  --ios-spring: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -63,17 +65,143 @@ button {
 
 .background {
   position: absolute;
-  inset: 0;
+  inset: -5%; /* Slightly oversize for parallax */
+  width: 110%;
+  height: 110%;
   z-index: -4;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.08) 48%, rgba(0, 0, 0, 0.36)),
-    var(--background-image),
-    radial-gradient(circle at 50% 28%, #777, #252525 68%);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: grayscale(1) contrast(1.04) brightness(0.78);
-  transform: scale(1.02);
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(131, 58, 180, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 90% 10%, rgba(29, 201, 253, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 90%, rgba(252, 176, 69, 0.3) 0%, transparent 50%),
+    linear-gradient(to bottom right, #0a0a14, #182236);
+  background-size: 200% 200%;
+  animation: fluidBg 20s ease infinite;
+  transform: translateZ(0); /* Hardware acceleration */
+  will-change: transform;
+}
+
+@keyframes fluidBg {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* iOS System UI styling */
+.ios-status-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.2rem;
+  background: transparent;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  z-index: 100;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+
+.dynamic-island-container {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0.3rem;
+  z-index: 110;
+  pointer-events: auto;
+}
+
+.dynamic-island {
+  width: 7.2rem;
+  height: 1.65rem;
+  background: #000000;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  cursor: pointer;
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.island-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 550;
+}
+
+.dynamic-island:hover,
+.dynamic-island.is-expanded {
+  width: 17rem;
+  height: 2.9rem;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+}
+
+.dynamic-island:hover .island-content,
+.dynamic-island.is-expanded .island-content {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.island-icon {
+  font-size: 1rem;
+}
+
+.island-text {
+  letter-spacing: -0.01em;
+}
+
+.status-time {
+  font-feature-settings: "tnum";
+  pointer-events: auto;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.status-icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.95;
+}
+
+.ios-home-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.home-indicator {
+  width: 8.5rem;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.54);
+  border-radius: 2.5px;
 }
 
 .grain {
@@ -107,49 +235,105 @@ button {
   -webkit-backdrop-filter: blur(22px) saturate(1.25);
 }
 
-.identity-widget {
+/* iOS 2x2 Style Widget */
+.ios-widget {
   position: absolute;
-  top: 1.6rem;
+  top: 3.2rem;
   left: 1.6rem;
   z-index: 30;
-  display: grid;
-  gap: 0.18rem;
-  min-width: 13rem;
-  padding: 1rem 1.15rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(26px) saturate(1.2);
+  -webkit-backdrop-filter: blur(26px) saturate(1.2);
 }
 
-.identity-widget strong {
+.widget-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.widget-avatar {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.widget-weather {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  line-height: 1.15;
+}
+
+.weather-temp {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.6rem;
   font-weight: 700;
+  color: #ffffff;
   letter-spacing: -0.04em;
 }
 
-.identity-widget span {
-  color: var(--text-soft);
-  font-size: 0.86rem;
+.weather-desc {
+  font-size: 0.65rem;
+  color: var(--text-muted);
   font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
-/* Desktop project grid */
+.widget-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.widget-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.widget-sub {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+/* Desktop project workspace area */
 .project-space {
   position: absolute;
-  top: 7rem;
-  left: 15rem;
+  top: 5rem;
+  bottom: 8rem;
+  left: 2rem;
+  right: 2rem;
   z-index: 5;
-  display: grid;
-  grid-template-columns: repeat(4, 7.8rem);
-  grid-auto-rows: 8rem;
-  gap: 2rem 2.2rem;
-  width: max-content;
+  display: block; /* Absolute layout for drag-and-drop support */
+  width: auto;
   height: auto;
-  align-items: start;
-  justify-items: center;
+  pointer-events: none;
 }
 
 .project-app {
-  position: static;
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  transform: translate(-50%, -50%);
   display: grid;
   width: 7.8rem;
   justify-items: center;
@@ -159,22 +343,28 @@ button {
   background: transparent;
   text-align: center;
   text-shadow: 0 6px 22px rgba(0, 0, 0, 0.68);
-  transform: none;
   transition: transform 180ms ease, filter 180ms ease;
   touch-action: none;
   user-select: none;
+  pointer-events: auto;
 }
 
 .project-app:hover,
 .project-app:focus-visible {
   filter: brightness(1.08);
-  transform: translateY(-5px);
+  transform: translate(-50%, -50%) translateY(-5px);
+}
+
+.project-app:active {
+  transform: translate(-50%, -50%) scale(0.92) !important;
+  filter: brightness(0.85);
+  transition: transform 100ms cubic-bezier(0.4, 0, 0.2, 1), filter 100ms ease;
 }
 
 .project-app.is-dragging {
   cursor: grabbing;
   filter: brightness(1.12);
-  transform: scale(1.04);
+  transform: translate(-50%, -50%) scale(1.04) !important;
   transition: none;
   z-index: 20;
 }
@@ -206,16 +396,21 @@ button {
   height: 4.7rem;
   place-items: center;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 19px;
-  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg); /* Fixed iOS squircle curve */
+  background: rgba(255, 255, 255, 0.08);
   box-shadow:
-    0 20px 42px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255,255,255,0.16);
+    0 10px 24px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  font-size: 1.9rem;
-  font-weight: 700;
+  font-size: 1.95rem;
+  transition: transform 180ms var(--ios-spring), box-shadow 180ms ease;
+}
+
+.project-app:hover .project-icon {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.42);
 }
 
 .project-icon img,
@@ -225,95 +420,176 @@ button {
   object-fit: cover;
 }
 
+.panel-project-icon {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg); /* Consistent iOS squircle */
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
 .project-app strong {
   display: block;
   width: 7.8rem;
   min-height: 2.1rem;
   color: var(--text);
   font-size: 0.8rem;
-  font-weight: 750;
-  line-height: 1.12;
-  letter-spacing: -0.045em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   text-align: center;
   overflow-wrap: break-word;
+  margin-top: 0.2rem;
 }
 
-/* Bottom dock */
+/* Bottom dock styled as iOS hotseat */
 .bottom-dock {
   position: absolute;
   left: 50%;
-  bottom: 1.35rem;
+  transform: translateX(-50%);
+  bottom: 1.5rem;
   z-index: 40;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  max-width: calc(100vw - 2rem);
-  padding: 0.6rem 0.72rem;
-  border-radius: 24px;
+  gap: 0.85rem;
+  max-width: calc(100vw - 2.5rem);
+  padding: 0.55rem 0.85rem;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(35px) saturate(1.3);
+  -webkit-backdrop-filter: blur(35px) saturate(1.3);
 }
 
 .bottom-dock a,
 .bottom-dock button {
   display: inline-grid;
-  min-width: 4.15rem;
-  min-height: 4.25rem;
+  min-width: auto;
+  min-height: auto;
   align-items: center;
   justify-items: center;
-  gap: 0.35rem;
-  padding: 0.38rem 0.45rem;
-  border-radius: 18px;
+  padding: 0.12rem;
+  border-radius: 22%;
   background: transparent;
   color: var(--text);
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  text-shadow: 0 5px 18px rgba(0,0,0,0.45);
-  transition: background 160ms ease, transform 160ms ease, filter 160ms ease;
+  transition: transform 180ms var(--ios-spring), filter 180ms ease;
+  pointer-events: auto;
 }
 
 .bottom-dock a:hover,
 .bottom-dock button:hover,
 .bottom-dock a:focus-visible,
 .bottom-dock button:focus-visible {
-  background: rgba(255,255,255,0.12);
-  filter: brightness(1.08);
-  transform: translateY(-5px);
+  filter: brightness(1.12);
+  transform: scale(1.08) translateY(-4px);
 }
 
-.dock-divider {
-  display: inline-flex;
-  min-height: 3.2rem;
-  align-items: center;
-  justify-content: center;
-  padding-inline: 0.3rem;
-  border-radius: 999px;
-  background: transparent;
-  color: rgba(255,255,255,0.38);
-  font-size: 1.1rem;
-  font-weight: 500;
+.bottom-dock a:active,
+.bottom-dock button:active {
+  transform: scale(0.92) !important;
+  filter: brightness(0.8);
+  transition: transform 100ms cubic-bezier(0.4, 0, 0.2, 1), filter 100ms ease;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 .dock-icon {
   display: inline-grid;
-  width: 3rem;
-  height: 3rem;
+  width: 3.2rem;
+  height: 3.2rem;
   place-items: center;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 15px;
-  background: rgba(255,255,255,0.18);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.26);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  font-size: 1.12rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm); /* Squircle app icons */
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 8px 18px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 1.25rem;
   line-height: 1;
+  transition: box-shadow 180ms ease;
+}
+
+.bottom-dock a:hover .dock-icon,
+.bottom-dock button:hover .dock-icon {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
 }
 
 .dock-icon img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* iOS Dock Tooltips & Active dots */
+.bottom-dock a,
+.bottom-dock button {
+  position: relative;
+}
+
+.bottom-dock a::after,
+.bottom-dock button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(10, 10, 10, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms var(--ios-spring), visibility 180ms ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+@media (hover: hover) {
+  .bottom-dock a:hover::after,
+  .bottom-dock button:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.bottom-dock a.is-active::before,
+.bottom-dock button.is-active::before {
+  content: '';
+  position: absolute;
+  bottom: -0.22rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
 }
 
 /* Panels */
@@ -336,20 +612,28 @@ button {
   border-radius: var(--radius-xl);
   transform: translate(-50%, -50%);
   pointer-events: auto;
+  --origin-x: 50vw;
+  --origin-y: 50vh;
+  --origin-w: 0px;
+  --origin-h: 0px;
 }
 
 .panel.is-open {
   display: block;
-  animation: panelIn 220ms ease both;
+  animation: panelIn 400ms var(--ios-spring) both;
 }
 
 @keyframes panelIn {
   from {
     opacity: 0;
-    transform: translate(-50%, -47%) scale(0.98);
+    left: calc(var(--origin-x, 50vw) + var(--origin-w, 0px) / 2);
+    top: calc(var(--origin-y, 50vh) + var(--origin-h, 0px) / 2);
+    transform: translate(-50%, -50%) scale(0.15);
   }
   to {
     opacity: 1;
+    left: 50%;
+    top: 50%;
     transform: translate(-50%, -50%) scale(1);
   }
 }
@@ -375,6 +659,12 @@ button {
 .panel-close:hover,
 .panel-close:focus-visible {
   background: rgba(255, 255, 255, 0.24);
+}
+
+.panel-close:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.3);
+  transition: transform 100ms ease;
 }
 
 .panel-kicker {
@@ -523,34 +813,34 @@ button {
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
-/* About panel - white card style */
+/* About panel - Glass theme consistent with other app windows */
 .about-panel {
   width: min(43rem, calc(100vw - 2rem));
-  padding: 1rem;
+  padding: 1.5rem;
 }
 
 .about-panel.glass {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.34);
-  backdrop-filter: blur(28px) saturate(1.15);
-  -webkit-backdrop-filter: blur(28px) saturate(1.15);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(28px) saturate(1.25);
+  -webkit-backdrop-filter: blur(28px) saturate(1.25);
 }
 
 .about-panel .panel-close {
-  background: rgba(0, 0, 0, 0.08);
-  color: #111;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
 }
 
 .about-panel .panel-close:hover,
 .about-panel .panel-close:focus-visible {
-  background: rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .about-card {
   display: grid;
   gap: 1rem;
-  color: #191919;
+  color: var(--text);
 }
 
 .about-top {
@@ -565,56 +855,64 @@ button {
   height: 10.5rem;
   border-radius: 0.7rem;
   object-fit: cover;
-  filter: grayscale(1);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+  filter: grayscale(0.2);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
 }
 
 .about-details {
-  display: grid;
-  gap: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .about-row {
-  display: grid;
-  grid-template-columns: 5.2rem 1fr;
-  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 0.75rem;
-  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
-  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.8rem 1rem;
+}
+
+.about-row:last-child {
+  border-bottom: none;
 }
 
 .about-row span {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  color: #111;
-  font-size: 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--text-muted);
+  font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: -0.04em;
 }
 
 .about-row strong {
-  color: rgba(20, 20, 20, 0.48);
+  color: var(--text-soft);
   font-size: 0.98rem;
   font-weight: 650;
   letter-spacing: -0.04em;
 }
 
 .about-row a {
-  color: #0a84ff;
+  color: #60a5fa;
 }
 
 .about-bio {
-  border-radius: 0.45rem;
-  background: #e9e9e9;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.04);
   padding: 1.15rem 1.25rem;
 }
 
 .about-bio p {
   margin: 0;
-  color: #151515;
+  color: var(--text-soft);
   font-size: 1rem;
-  font-weight: 550;
-  line-height: 1.42;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  line-height: 1.52;
+  letter-spacing: -0.03em;
 }
 
 .about-bio p + p {
@@ -626,7 +924,8 @@ button {
     transform: translateX(-50%);
   }
 }
-/* Notes panel - document reader style */
+
+/* Notes panel - Glass document reader consistent styling */
 .notes-panel {
   width: min(58rem, calc(100vw - 2rem));
   height: min(36rem, calc(100vh - 6rem));
@@ -635,11 +934,11 @@ button {
 }
 
 .notes-panel.glass {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  color: #111;
-  backdrop-filter: blur(28px) saturate(1.15);
-  -webkit-backdrop-filter: blur(28px) saturate(1.15);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  backdrop-filter: blur(28px) saturate(1.25);
+  -webkit-backdrop-filter: blur(28px) saturate(1.25);
 }
 
 .notes-panel .panel-close {
@@ -647,13 +946,13 @@ button {
   top: 0.9rem;
   right: 0.9rem;
   z-index: 5;
-  background: rgba(0, 0, 0, 0.08);
-  color: #111;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
 }
 
 .notes-panel .panel-close:hover,
 .notes-panel .panel-close:focus-visible {
-  background: rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .notes-layout {
@@ -667,8 +966,8 @@ button {
   align-content: start;
   gap: 0.85rem;
   padding: 1rem;
-  border-right: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(248, 248, 248, 0.8);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.16);
 }
 
 .notes-tab {
@@ -678,7 +977,7 @@ button {
   padding: 1rem;
   border-radius: 0.7rem;
   background: transparent;
-  color: #111;
+  color: var(--text-soft);
   text-align: left;
 }
 
@@ -686,17 +985,21 @@ button {
   font-size: 0.98rem;
   font-weight: 800;
   letter-spacing: -0.04em;
+  color: var(--text);
 }
 
 .notes-tab span {
-  color: rgba(0, 0, 0, 0.48);
-  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.25;
 }
 
 .notes-tab.is-active {
-  background: #ffe28a;
+  background: rgba(234, 179, 8, 0.12);
+  color: #eab308;
+  border-left: 3px solid #eab308;
+  border-radius: 0 0.7rem 0.7rem 0;
 }
 
 .notes-content {
@@ -716,7 +1019,7 @@ button {
 
 .note-page h1 {
   margin: 0 0 0.85rem;
-  color: #111;
+  color: #eab308;
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1;
   letter-spacing: -0.08em;
@@ -724,19 +1027,19 @@ button {
 
 .note-page h2 {
   margin: 1.65rem 0 0.45rem;
-  color: #111;
-  font-size: 1rem;
+  color: var(--text);
+  font-size: 1.12rem;
   font-weight: 800;
   letter-spacing: -0.04em;
 }
 
 .note-page p,
 .note-page li {
-  color: #151515;
+  color: var(--text-soft);
   font-size: 1rem;
-  font-weight: 520;
-  line-height: 1.45;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
 }
 
 .note-page p {
@@ -783,52 +1086,9 @@ button {
     background-size: cover;
     background-position: 78% center;
     background-repeat: no-repeat;
-    filter: grayscale(1) contrast(1.04) brightness(0.66);
+    filter: contrast(1.02) brightness(0.62); /* Dim wallpaper on mobile for text visibility */
     transform: none;
   }
-  .notes-panel {
-  width: min(100vw - 1.5rem, 38rem);
-  height: min(82svh, 44rem);
-  padding: 0;
-}
-
-.notes-layout {
-  grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr;
-}
-
-.notes-sidebar {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-  padding: 0.8rem;
-  border-right: 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.notes-tab {
-  padding: 0.82rem;
-}
-
-.notes-tab strong {
-  font-size: 0.9rem;
-}
-
-.notes-tab span {
-  font-size: 0.72rem;
-}
-
-.notes-content {
-  padding: 1.2rem 1.1rem 2rem;
-}
-
-.note-page h1 {
-  font-size: 2rem;
-}
-
-.note-page p,
-.note-page li {
-  font-size: 0.92rem;
-}
 
   .grain,
   .vignette {
@@ -841,11 +1101,11 @@ button {
     top: auto;
     left: auto;
     z-index: 30;
-    width: fit-content;
-    min-width: 11rem;
-    margin: 1rem 0 0 1rem;
-    padding: 0.82rem 0.95rem;
-    border-radius: 20px;
+    width: 12.5rem !important;
+    height: 12.5rem !important;
+    margin: 2.8rem 0 0 1rem; /* Shoved down to clear the iOS Status Bar */
+    padding: 1.15rem;
+    border-radius: 24px;
   }
 
   .project-space {
@@ -860,10 +1120,11 @@ button {
     width: 100%;
     height: auto;
     min-height: auto;
-    padding: 2.2rem 0.75rem 13rem;
+    padding: 1.8rem 0.75rem 13rem; /* Leave room for bottom dock */
     align-items: start;
     justify-items: center;
     z-index: 5;
+    pointer-events: auto !important;
   }
 
   .project-app {
@@ -888,11 +1149,15 @@ button {
     transform: translateY(-4px) !important;
   }
 
+  .project-app:active {
+    transform: scale(0.92) !important;
+  }
+
   .project-icon {
     width: 4.25rem;
     height: 4.25rem;
-    border-radius: 17px;
-    font-size: 1.7rem;
+    border-radius: var(--radius-lg) !important; /* iOS squircle app icon */
+    font-size: 1.75rem;
   }
 
   .project-app strong {
@@ -905,52 +1170,92 @@ button {
     overflow-wrap: break-word;
   }
 
+  /* Single-row mobile hotseat layout (prevents wrap & centers properly) */
   .bottom-dock {
-    position: fixed;
-    right: 0.75rem;
-    left: 0.75rem;
-    bottom: 0.75rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    transform: none !important;
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 1.6rem !important; /* Raised to clear the iOS home indicator bar */
+    transform: translateX(-50%) !important;
+    width: max-content !important;
+    max-width: calc(100vw - 1.5rem) !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important; /* Disable wrapping completely */
+    gap: 0.55rem !important;
+    padding: 0.5rem !important;
+    border-radius: 22px !important;
     z-index: 40;
   }
 
   .bottom-dock a,
   .bottom-dock button {
-    min-width: 3.45rem;
-    min-height: 3.75rem;
-    padding: 0.25rem 0.32rem;
-    font-size: 0.66rem;
+    min-width: auto !important;
+    min-height: auto !important;
+    padding: 0.1rem !important;
   }
 
-  .dock-divider {
-    min-height: 2.8rem;
-    padding-inline: 0.12rem;
-  }
+  /* Dock text is handled by .sr-only class now */
 
   .dock-icon {
-    width: 2.45rem;
-    height: 2.45rem;
-    border-radius: 13px;
-    font-size: 0.98rem;
+    width: 2.9rem !important;
+    height: 2.9rem !important;
+    border-radius: var(--radius-sm) !important; /* Squircle icon style */
+    font-size: 1.1rem;
   }
 
   .panel-layer {
     position: fixed;
     inset: 0;
+    pointer-events: none;
+    z-index: 60;
   }
 
+  /* Mobile Bottom Sheet Layout */
   .panel {
-    position: fixed;
-    width: min(42rem, calc(100vw - 1.5rem));
-    max-height: calc(100svh - 7rem);
-    padding: 1.1rem;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    max-height: 82vh !important;
+    border-radius: 28px 28px 0 0 !important;
+    padding: 1.5rem 1.2rem 2.5rem !important;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45) !important;
+    transform: translateY(100%) !important;
+    display: none;
+    pointer-events: auto !important;
+  }
+
+  /* Handle swipe bar indicator for iOS Bottom Sheet */
+  .panel::before {
+    content: '' !important;
+    display: block !important;
+    width: 3rem !important;
+    height: 4px !important;
+    background: rgba(255, 255, 255, 0.24) !important;
+    border-radius: 2px !important;
+    margin: -0.5rem auto 1rem !important;
+  }
+
+  .panel.is-open {
+    display: block !important;
+    animation: panelSlideUpMobile 400ms var(--ios-spring) forwards !important;
+  }
+
+  @keyframes panelSlideUpMobile {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
   }
 
   .about-panel {
-    width: min(100vw - 1.5rem, 34rem);
-    padding: 0.85rem;
+    width: 100% !important;
+    max-height: 82vh !important;
+    padding: 1.2rem !important;
   }
 
   .about-top {
@@ -964,24 +1269,276 @@ button {
   }
 
   .about-row {
-    grid-template-columns: 4.8rem 1fr;
-    gap: 0.55rem;
+    grid-template-columns: auto;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
   }
 
   .about-row span {
     font-size: 0.78rem;
+    color: var(--text-muted) !important;
   }
 
   .about-row strong {
     font-size: 0.86rem;
+    color: var(--text-soft) !important;
   }
 
   .about-bio {
     padding: 1rem;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
 
   .about-bio p {
     font-size: 0.92rem;
+    color: var(--text-soft) !important;
+  }
+
+  .notes-panel {
+    width: 100% !important;
+    height: 82vh !important;
+    max-height: 82vh !important;
+  }
+
+  .notes-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .notes-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding: 0.8rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: rgba(0, 0, 0, 0.14) !important;
+  }
+
+  .notes-tab {
+    padding: 0.82rem;
+    color: var(--text-soft) !important;
+  }
+
+  .notes-tab strong {
+    font-size: 0.9rem;
+    color: var(--text) !important;
+  }
+
+  .notes-tab span {
+    font-size: 0.72rem;
+    color: var(--text-muted) !important;
+  /* iOS Context Menu */
+.ios-context-menu {
+  position: fixed;
+  z-index: 200;
+  margin: 0;
+  padding: 0.5rem;
+  min-width: 12rem;
+  border-radius: 14px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.95);
+  transform-origin: top left;
+  transition: opacity 150ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1), visibility 150ms ease;
+  pointer-events: none;
+}
+.ios-context-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.ios-context-menu button, .ios-context-menu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background 150ms ease;
+}
+.ios-context-menu button:hover, .ios-context-menu a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.context-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0.2rem 0;
+}
+
+/* iOS Notification Badges */
+.has-badge {
+  position: relative;
+}
+.has-badge::after {
+  content: attr(data-badge);
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  background: #FF3B30;
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  pointer-events: none;
+  animation: popIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes popIn {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* iOS Control Center */
+.control-center {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 150;
+  width: 22rem;
+  border-radius: 24px;
+  padding: 1.2rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-20px) scale(0.95);
+  transform-origin: top right;
+  transition: opacity 250ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1), visibility 250ms;
+}
+.control-center.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  grid-auto-rows: 4.5rem;
+}
+.cc-module {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+  display: flex;
+}
+.cc-network {
+  grid-column: span 2;
+  grid-row: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.6rem;
+  padding: 0.8rem;
+}
+.cc-network .cc-btn {
+  border-radius: 50%;
+  width: 3.2rem;
+  height: 3.2rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  margin: auto;
+  font-size: 1.2rem;
+  transition: transform 100ms ease;
+}
+.cc-network .cc-btn:active, .cc-square:active {
+  transform: scale(0.9);
+}
+.cc-network .cc-btn.is-active {
+  background: #007AFF;
+}
+.cc-media {
+  grid-column: span 2;
+  grid-row: span 2;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+}
+.media-info strong { display: block; font-size: 0.9rem; }
+.media-info span { font-size: 0.75rem; color: var(--text-muted); }
+.cc-play-btn { background: transparent; color: white; font-size: 1.5rem; text-align: center; }
+.cc-square {
+  grid-column: span 1;
+  grid-row: span 1;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  background: rgba(0,0,0,0.4);
+  color: white;
+  transition: transform 100ms ease;
+}
+.cc-square.is-active { background: white; color: black; }
+.cc-slider-container {
+  grid-column: span 1;
+  grid-row: span 2;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 1rem;
+}
+.cc-slider-track {
+  width: 1.8rem;
+  height: 100%;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  margin-top: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.cc-slider-fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: white;
+}
+.cc-slider-icon {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 860px) {
+  .control-center {
+    top: 0;
+    right: 0;
+    width: 100%;
+    border-radius: 0 0 24px 24px;
+    padding: 3rem 1.5rem 1.5rem;
+    transform: translateY(-100%);
+  }
+}
+
+  .notes-tab.is-active {
+    background: rgba(234, 179, 8, 0.12) !important;
+    border-left: 0 !important;
+    border-bottom: 3px solid #eab308 !important;
+    border-radius: 0.7rem 0.7rem 0 0 !important;
+  }
+
+  .notes-content {
+    padding: 1.2rem 1.1rem 2.2rem;
+  }
+
+  .note-page h1 {
+    font-size: 2rem;
+  }
+
+  .note-page p,
+  .note-page li {
+    font-size: 0.92rem;
+    color: var(--text-soft) !important;
   }
 }
 

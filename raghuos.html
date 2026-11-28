@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="R Raghunesh portfolio." />
+  <title>R Raghunesh | AI Developer Portfolio</title>
+
+  <!-- iOS aesthetic typography uses native system fonts. -->
+
+  <link rel="stylesheet" href="CSS/style.css" />
+  <script src="JS/app.js" defer></script>
+</head>
+
+<body>
+  <main class="portfolio-shell" aria-label="R Raghunesh portfolio">
+    <!-- Simulated iOS Status Bar -->
+    <header class="ios-status-bar" aria-hidden="true">
+      <time class="status-time" data-status-time>9:41</time>
+      <div class="dynamic-island-container">
+        <div class="dynamic-island" data-dynamic-island>
+          <div class="island-content">
+            <span class="island-icon">📱</span>
+            <span class="island-text">Welcome to Raghu's iPhone</span>
+          </div>
+        </div>
+      </div>
+      <div class="status-icons">
+        <svg class="status-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M2 18h3v4H2v-4zm5-4h3v8H7v-8zm5-4h3v12h-3V10zm5-4h3v16h-3V6z"/>
+        </svg>
+        <svg class="status-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M12 3c-4.24 0-8.08 1.71-10.88 4.47L12 21l10.88-13.53C20.08 4.71 16.24 3 12 3z"/>
+        </svg>
+        <svg class="status-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M16 8H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2zM2 10h14v4H2v-4zm18 1.5h1.5v3H20v-3z"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Change background from JS/app.js using portfolioConfig.backgroundImage -->
+    <div class="background" data-background aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Top-left identity widget (iOS style 2x2 Weather/Calendar style widget) -->
+    <aside class="identity-widget ios-widget glass" aria-label="Portfolio identity">
+      <div class="widget-top">
+        <img class="widget-avatar" src="assets/profile.jpeg" alt="R Raghunesh" />
+        <div class="widget-weather">
+          <span class="weather-temp">72°</span>
+          <span class="weather-desc">AI Developer</span>
+        </div>
+      </div>
+      <div class="widget-bottom">
+        <strong class="widget-name">R Raghunesh</strong>
+        <span class="widget-sub">Blending creativity with AI</span>
+      </div>
+    </aside>
+
+    <!-- Project apps are rendered from JS/app.js -->
+    <section class="project-space" aria-label="Projects" data-project-space></section>
+
+    <!-- Bottom dock / bottom stack -->
+    <nav class="bottom-dock glass" aria-label="Portfolio links">
+      <button type="button" data-open-panel="about" data-dock-item="about" data-tooltip="About Me">
+        About me
+      </button>
+
+      <button type="button" data-open-panel="notes" data-dock-item="notes" data-tooltip="Notes & Work">
+        Notes
+      </button>
+
+      <!-- iOS style hotseat uses no visual dividers -->
+
+      <button type="button" data-open-panel="contact" data-dock-item="message" data-tooltip="Contact Me">
+        Contact
+      </button>
+
+      <a data-github-link data-dock-item="github" href="https://github.com/rsr-v0x" target="_blank" rel="noreferrer" data-tooltip="GitHub Profile">
+        GitHub
+      </a>
+
+      <a data-leetcode-link data-dock-item="leetcode" href="#" target="_blank" rel="noreferrer" data-tooltip="LeetCode Profile">
+        LeetCode
+      </a>
+
+      <a data-resume-link data-dock-item="resume" href="assets/resume/resume.pdf" target="_blank" rel="noreferrer" data-tooltip="Download Resume">
+        Resume
+      </a>
+    </nav>
+
+    <!-- Panels -->
+    <section class="panel-layer" aria-live="polite">
+      <!-- Project detail panel. Content is filled by JS/app.js -->
+      <article class="glass panel" data-panel="project" aria-label="Project details">
+        <button class="panel-close" type="button" data-close-panel aria-label="Close panel">
+          ×
+        </button>
+
+        <p class="panel-kicker" data-project-category></p>
+
+        <div class="panel-heading-row">
+          <div class="panel-project-icon" data-project-icon></div>
+
+          <div>
+            <h1 data-project-title></h1>
+            <p data-project-subtitle></p>
+          </div>
+        </div>
+
+        <p class="panel-description" data-project-description></p>
+
+        <div class="tag-row" data-project-tags></div>
+
+        <!-- GitHub, case study, demo, notes links are rendered here from JS/app.js -->
+        <div class="panel-actions" data-project-actions></div>
+      </article>
+
+      <!-- About panel -->
+      <article class="glass panel about-panel" data-panel="about" aria-label="About me">
+  <button class="panel-close" type="button" data-close-panel aria-label="Close panel">
+    ×
+  </button>
+
+  <div class="about-card">
+    <div class="about-top">
+      <img
+        class="about-photo"
+        src="assets/profile.jpeg"
+        alt="R Raghunesh profile photo"
+      />
+
+      <div class="about-details">
+        <div class="about-row">
+          <span>NAME</span>
+          <strong>R Raghunesh</strong>
+        </div>
+
+        <div class="about-row">
+          <span>POSITION</span>
+          <strong>AI Developer</strong>
+        </div>
+
+        <div class="about-row">
+          <span>MAIL</span>
+          <strong>
+            <a href="mailto:raghuneshram@gmail.com">raghuneshram@gmail.com</a>
+          </strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-bio">
+  <p>
+    Hi, I'm <strong>R Raghunesh</strong>—an AI developer and student builder passionate about turning complex concepts into practical, product-focused solutions. I thrive at the intersection of artificial intelligence, automation, and full-stack development.
+  </p>
+
+  <p>
+    I enjoy building systems that blend creativity with cutting-edge technology. My work spans the entire stack—from engineering automated pipelines and machine learning simulations to developing IoT recording systems, productivity dashboards, and interactive web experiences. 
+  </p>
+
+  <p>
+    My current focus is leveling up my expertise in machine learning, full-stack engineering, and Data Structures & Algorithms (DSA). I am constantly looking for the next challenge that allows me to build impactful, portfolio-grade projects that solve real-world problems from the ground up.
+  </p>
+</div>
+  </div>
+</article>
+
+      <!-- Contact panel -->
+      <article class="glass panel" data-panel="contact" aria-label="Contact information">
+        <button class="panel-close" type="button" data-close-panel aria-label="Close panel">
+          ×
+        </button>
+
+        <p class="panel-kicker">Connect</p>
+
+        <div class="panel-heading-row">
+          <div class="panel-project-icon">✉️</div>
+          <div>
+            <h1>Contact</h1>
+            <p>Let's build something amazing</p>
+          </div>
+        </div>
+
+        <p class="panel-description">
+          I'm always open to discussing new opportunities, internship offers, systems engineering, or collaboration on AI/IoT solutions.
+        </p>
+
+        <div class="info-grid">
+          <span>Mail</span>
+          <strong><a href="mailto:raghuneshram@gmail.com" style="color: #60a5fa;">raghuneshram@gmail.com</a></strong>
+
+          <span>GitHub</span>
+          <strong><a href="https://github.com/rsr-v0x" target="_blank" rel="noreferrer" style="color: #60a5fa;">github.com/rsr-v0x</a></strong>
+
+          <span>LeetCode</span>
+          <strong><a href="https://leetcode.com/" target="_blank" rel="noreferrer" style="color: #60a5fa;">leetcode.com</a></strong>
+
+          <span>Location</span>
+          <strong>Chennai, India</strong>
+        </div>
+      </article>
+
+      <!-- Notes / experience panel -->
+      <article class="glass panel notes-panel" data-panel="notes" aria-label="Notes and experience">
+  <button class="panel-close" type="button" data-close-panel aria-label="Close panel">
+    ×
+  </button>
+
+  <div class="notes-layout">
+    <aside class="notes-sidebar" aria-label="Notes navigation">
+      <button class="notes-tab is-active" type="button" data-note-tab="experience">
+        <strong>Experience</strong>
+        <span>Leadership, projects, and technical work</span>
+      </button>
+
+      <button class="notes-tab" type="button" data-note-tab="about">
+        <strong>About</strong>
+        <span>Who I am and what I’m building</span>
+      </button>
+    </aside>
+
+    <section class="notes-content">
+      <article class="note-page is-active" data-note-page="experience">
+        <h1>Experience</h1>
+
+        <p>
+          I am an AI Developer and student builder dedicated to building intelligent, highly automated systems from concept to deployment.
+        </p>
+
+        <h2>Internships</h2>
+        <ul>
+          <li>Completed a Data Analytics Internship at Learn Basics from May 2025 to July 2025. Gained an in-depth insight into real-time databases, optimizing queries, and creating Metabase dashboards. Automated reports through LaTeX and utilized PostgreSQL.</li>
+          <li>Completed a Machine Learning Internship at Teachnook from October 2024 to December 2024. Gained hands-on experience with Python programming, data manipulation using NumPy and Pandas, and data visualization with Matplotlib. Implemented machine learning models using Scikit-Learn.</li>
+        </ul>
+
+        <h2>Technical Projects & AI Systems</h2>
+        <ul>
+          <li>Architected EchoForge, an end-to-end, autonomous media generation engine that algorithmically synchronizes audio and text to render dynamic lyrical videos. Engineered a zero-touch programmatic pipeline that entirely eliminates manual editing workflows to scale content production.</li>
+          <li>Built Aether AI, an agentic AI system that converts natural language design briefs into WCAG compliant typography, color palettes, and layout tokens. Utilized a multi-stage refinement loop with an LLM-based ReAct-style critic.</li>
+          <li>Built a Drug Efficacy Prediction Model using XGBoost, SHAP, FastAPI, and Python. Designed and trained a machine learning model to accurately predict drug efficacy and implemented SHAP to ensure interpretability. Deployed the predictive model as a scalable web service using FastAPI.</li>
+        </ul>
+
+        <h2>IoT & Patents</h2>
+        <ul>
+          <li>Filed a patent for a Smart Lecture Capture and Learning System. Invented an end-to-end IoT and AI system utilizing RFID-driven ESP32 controllers to automate lecture recording. Integrated this hardware with a backend machine learning pipeline that enhances audio and securely distributes AI-generated summaries via Firebase.</li>
+        </ul>
+
+        <h2>Leadership & People Management</h2>
+        <ul>
+          <li>Served as Outreach Head, demonstrating core competencies in leadership and people management.</li>
+          <li>Served as Photography Head for the nature club, organizing weekly community contests and improving coordination.</li>
+          <li>Maintained workflow consistency and time management through daily content creation.</li>
+        </ul>
+      </article>
+
+      <article class="note-page" data-note-page="about">
+        <h1>About</h1>
+
+        <p>
+          I'm R Raghunesh, an innovative and creative developer learning machine learning and data science. I am dedicated to building intelligent, highly automated systems from concept to deployment. Under my brand, Winsomegin, I focus on practical technology projects, automation, and building full-stack workflows.
+        </p>
+
+        <p>
+          My formal education includes pursuing a Bachelor of Technology at Vellore Institute of Technology (2023–present), maintaining a GPA of 8.48/10.0. 
+          <br>Prior to university, I completed my Class 12th State Board in 2023 with 94.5% and my Class 10th ICSE Board in 2021 with 97.5%.
+        </p>
+
+        <p>
+          I am continually strengthening my theoretical foundation, having earned a Machine Learning Specialization certificate from DeepLearning.AI and Stanford University. This rigorous 3-course series covered Supervised, Unsupervised, and Reinforcement Learning, giving me hands-on Python experience in training scalable architectures and hyperparameter tuning. 
+        </p>
+
+        <p>
+          Beyond my academic and professional work, I am currently developing a local-first AI operating system named DREC for personalized agentic workflows. When I step away from the keyboard, I clear my mind through distance running and tuning vehicle dynamics in F1 racing simulations.
+        </p>
+      </article>
+    </section>
+  </div>
+</article>
+    </section>
+
+    <!-- Simulated iOS Home Indicator Bar -->
+    <footer class="ios-home-bar" aria-hidden="true">
+      <div class="home-indicator"></div>
+    </footer>
+
+    <!-- iOS Context Menu -->
+    <menu class="ios-context-menu glass" id="context-menu" aria-hidden="true">
+    </menu>
+
+    <!-- iOS Control Center -->
+    <section class="control-center glass" id="control-center" aria-hidden="true">
+      <div class="cc-grid">
+        <div class="cc-module cc-network">
+          <button class="cc-btn is-active" aria-label="Wi-Fi"><span class="cc-icon">📶</span></button>
+          <button class="cc-btn is-active" aria-label="Bluetooth"><span class="cc-icon">ᛒ</span></button>
+          <button class="cc-btn" aria-label="AirDrop"><span class="cc-icon">📡</span></button>
+          <button class="cc-btn" aria-label="Cellular"><span class="cc-icon">🗼</span></button>
+        </div>
+        <div class="cc-module cc-media">
+          <div class="media-info">
+            <strong>Music</strong>
+            <span>Not Playing</span>
+          </div>
+          <button class="cc-play-btn">▶</button>
+        </div>
+        <button class="cc-module cc-btn cc-square is-active">
+          <span class="cc-icon">🌙</span>
+        </button>
+        <button class="cc-module cc-btn cc-square" id="cc-wallpaper-btn" title="Change Wallpaper">
+          <span class="cc-icon">🖼️</span>
+        </button>
+        <div class="cc-module cc-slider-container">
+          <span class="cc-slider-icon">☀️</span>
+          <div class="cc-slider-track"><div class="cc-slider-fill" style="height: 80%"></div></div>
+        </div>
+        <div class="cc-module cc-slider-container">
+          <span class="cc-slider-icon">🔊</span>
+          <div class="cc-slider-track"><div class="cc-slider-fill" style="height: 50%"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -8,11 +8,11 @@
 */
 
 const portfolioConfig = {
-  backgroundImage: "assets/background.jpg",
+  backgroundImage: null, // Replaced with CSS animated fluid gradient
 
   links: {
     email: "mailto:raghuneshram@gmail.com?subject=Portfolio%20Contact",
-    github: "https://github.com/rs-raghu",
+    github: "https://github.com/rsr-v0x",
     leetcode: "https://leetcode.com/", // replace with your LeetCode profile URL
     resume: "assets/resume/resume.pdf",
   },
@@ -35,29 +35,64 @@ const portfolioConfig = {
   },
 
   projectLayout: {
-    draggable: false,
-    savePositions: false,
-    showDragHint: false,
+    draggable: true,
+    savePositions: true,
+    showDragHint: true,
   },
 
   projects: [
+    {
+      title: "Beelo",
+      subtitle: "Business location intelligence",
+      category: "Geospatial Analytics / Full-Stack AI",
+      emoji: "🗺️",
+      position: { x: 12, y: 12 },
+      description:
+        "A map-based platform for evaluating business locations. It scores competitors, demand signals, and market gaps within a selected radius, then uses retrieved evidence to explain its recommendations.",
+      tags: ["FastAPI", "Next.js", "PostGIS", "Redis", "MapLibre", "RAG"],
+      github: "https://github.com/rs-raghu/beelo",
+      links: [],
+    },
+
+    {
+      title: "SKYAssist",
+      subtitle: "Offline passenger support assistant",
+      category: "Local AI / Retrieval-Augmented Generation",
+      emoji: "✈️",
+      position: { x: 35, y: 12 },
+      description:
+        "An offline assistant that answers passenger questions from locally stored airline guidance. It retrieves relevant passages with FAISS, generates answers using a local Ollama model, and shows source references for passengers to check.",
+      tags: ["Python", "Streamlit", "LangChain", "FAISS", "Ollama", "RAG"],
+      github: "https://github.com/rs-raghu/SkyAssist",
+      links: [],
+    },
+
+    {
+      title: "FlowState",
+      subtitle: "Offline Android workflow builder",
+      category: "Android / Workflow Automation",
+      emoji: "🔀",
+      position: { x: 58, y: 12 },
+      description:
+        "An offline-first Android app for building personal automations with visual blocks. A native interpreter runs workflows on-device, and a simulator lets users step through branches, inspect variables, and preview effects.",
+      tags: ["Kotlin", "Jetpack Compose", "Blockly", "Android"],
+      github: "https://github.com/rs-raghu/FlowState",
+      links: [],
+    },
+
     {
       title: "EchoForge",
       subtitle: "AI lyric-video automation",
       category: "AI Automation / Media Engineering",
       emoji: "🎬",
-      position: { x: 12, y: 10 },
+      position: { x: 81, y: 12 },
       description:
-        "A Telegram-controlled automation pipeline that discovers trending songs, downloads audio, fetches lyrics, aligns lyrics to vocals, renders lyric videos, sends previews for review, and publishes approved videos to YouTube.",
+        "A media pipeline for sourcing songs, validating assets, synchronizing lyrics, rendering videos, and preparing YouTube uploads. Retry-safe stages and status tracking support reruns, and a custom web editor lets reviewers adjust lyric timing and layout before export.",
       tags: [
         "Python",
-        "Telegram Bot API",
-        "Remotion",
-        "React",
-        "Node.js",
-        "Whisper",
-        "Demucs",
-        "ffmpeg",
+        "FastAPI",
+        "SQLite",
+        "FFmpeg",
       ],
       github: "https://github.com/rs-raghu/EchoForge",
       links: [],
@@ -68,7 +103,7 @@ const portfolioConfig = {
       subtitle: "IoT AI transcription system",
       category: "IoT / AI Automation / Embedded Systems",
       emoji: "🎙️",
-      position: { x: 35, y: 16 },
+      position: { x: 12, y: 34 },
       description:
         "An ESP32 RFID-controlled recording system where authorized RFID cards start and stop lecture recording through a Flask server. Recordings are saved, transcribed with Whisper, and summarized with Gemini.",
       tags: [
@@ -89,7 +124,7 @@ const portfolioConfig = {
       subtitle: "Computer vision baseline",
       category: "Computer Vision / Kaggle / Model Unlearning",
       emoji: "🛰️",
-      position: { x: 58, y: 16 },
+      position: { x: 35, y: 34 },
       description:
         "A Detectron2 and RetinaNet notebook baseline for a model-unlearning challenge, including poisoned model loading, empty-label fine-tuning, 16-bit image handling, inference, and submission generation.",
       tags: [
@@ -109,7 +144,7 @@ const portfolioConfig = {
       subtitle: "RL-based navigation simulator",
       category: "Robotics / AI & ML / Reinforcement Learning",
       emoji: "🚜",
-      position: { x: 81, y: 16 },
+      position: { x: 58, y: 34 },
       description:
         "A 2D autonomous agricultural tractor simulation with Ackermann steering, Pure Pursuit expert control, imitation learning, SAC reinforcement learning, obstacle detection, custom path drawing, and live Pygame visualization.",
       tags: [
@@ -129,7 +164,7 @@ const portfolioConfig = {
       subtitle: "Plantation planning tool",
       category: "Web Tools / Agricultural Planning",
       emoji: "🥥",
-      position: { x: 12, y: 43 },
+      position: { x: 81, y: 34 },
       description:
         "A browser-based canvas tool for planning coconut plantation layouts with map upload, scale calibration, boundary drawing, obstacle marking, layout generation, spacing controls, rotation, and pattern selection.",
       tags: ["HTML", "CSS", "JavaScript", "Canvas API", "Agriculture"],
@@ -142,7 +177,7 @@ const portfolioConfig = {
       subtitle: "Full-stack fitness platform",
       category: "Full-Stack Development / Web Applications",
       emoji: "🏋️",
-      position: { x: 35, y: 43 },
+      position: { x: 12, y: 56 },
       description:
         "A full-stack fitness planner with authentication, workout logs, meal logs, goals, exercise pools, food pools, and PostgreSQL-backed user tracking.",
       tags: [
@@ -163,7 +198,7 @@ const portfolioConfig = {
       subtitle: "OS algorithm visualizer",
       category: "Systems Coursework / Educational Tools",
       emoji: "💽",
-      position: { x: 58, y: 43 },
+      position: { x: 35, y: 56 },
       description:
         "An interactive browser simulator for disk scheduling algorithms with animated disk trace visualization, step controls, seek-time statistics, graphs, and PDF export.",
       tags: [
@@ -184,7 +219,7 @@ const portfolioConfig = {
       subtitle: "AI Figma design generator",
       category: "AI Tooling / Design Engineering",
       emoji: "🎨",
-      position: { x: 81, y: 43 },
+      position: { x: 58, y: 56 },
       description:
         "A Gemini-powered Figma plugin prototype that converts natural-language project descriptions into design-system tokens such as colors, typography, and spacing, then creates reusable Figma styles.",
       tags: [
@@ -203,7 +238,7 @@ const portfolioConfig = {
       subtitle: "Developer identity page",
       category: "Profile / Portfolio Support",
       emoji: "👨‍💻",
-      position: { x: 12, y: 70 },
+      position: { x: 81, y: 56 },
       description:
         "A GitHub profile repository for presenting developer identity, public links, technical interests, and project highlights.",
       tags: ["Markdown", "GitHub", "Profile README", "Developer Branding"],
@@ -216,7 +251,7 @@ const portfolioConfig = {
       subtitle: "Bioacoustic ML pipeline",
       category: "Deep Learning / Audio ML / Kaggle",
       emoji: "🐦",
-      position: { x: 35, y: 70 },
+      position: { x: 12, y: 78 },
       description:
         "A Kaggle-oriented bird sound classification pipeline for multi-label bioacoustic prediction over soundscape windows, using SED attention pooling, multi-backbone modeling, TTA, calibration, and ensembling.",
       tags: [
@@ -236,7 +271,7 @@ const portfolioConfig = {
       subtitle: "Personal OS dashboard",
       category: "Frontend Engineering / Productivity Tools",
       emoji: "📊",
-      position: { x: 58, y: 70 },
+      position: { x: 35, y: 78 },
       description:
         "A React and TypeScript personal productivity dashboard for tracking daily execution, study topics, project tasks, fitness routines, hydration, sleep, meditation, streaks, and focused work through a Pomodoro timer.",
       tags: [
@@ -256,7 +291,7 @@ const portfolioConfig = {
       subtitle: "Interactive glass portfolio",
       category: "Portfolio / Frontend Development",
       emoji: "🖥️",
-      position: { x: 81, y: 70 },
+      position: { x: 58, y: 78 },
       description:
         "A desktop-inspired glassmorphism portfolio with draggable project icons, bottom dock shortcuts, project detail panels, background customization, GitHub links, and saved icon positions through localStorage.",
       tags: [
@@ -325,14 +360,14 @@ function getProjectPosition(project, index) {
 }
 
 function autoPosition(index) {
-  const angle = index * 137.508;
-  const radius = 24 + (index % 4) * 8;
-  const x = 50 + Math.cos((angle * Math.PI) / 180) * radius;
-  const y = 45 + Math.sin((angle * Math.PI) / 180) * radius;
-
+  const cols = 6;
+  const rows = 4;
+  const col = index % cols;
+  const row = Math.floor(index / cols);
+  
   return {
-    x: Math.max(12, Math.min(88, x)),
-    y: Math.max(14, Math.min(76, y)),
+    x: (col + 0.5) * (100 / cols),
+    y: (row + 0.5) * (100 / rows),
   };
 }
 
@@ -354,10 +389,9 @@ function renderProjects() {
     button.innerHTML = `
       ${iconMarkup(project)}
       <strong>${project.title}</strong>
-      ${
-        portfolioConfig.projectLayout?.showDragHint
-          ? '<span class="drag-hint">drag to move</span>'
-          : ""
+      ${portfolioConfig.projectLayout?.showDragHint
+        ? '<span class="drag-hint">drag to move</span>'
+        : ""
       }
     `;
 
@@ -368,7 +402,7 @@ function renderProjects() {
         return;
       }
 
-      openProject(project);
+      openProject(project, button);
     });
 
     makeProjectDraggable(button, project);
@@ -436,10 +470,28 @@ function makeProjectDraggable(button, project) {
     if (drag.moved) {
       button.dataset.wasDragged = "true";
 
-      saveProjectPosition(project.title, {
-        x: Number(button.dataset.currentX || 50),
-        y: Number(button.dataset.currentY || 50),
-      });
+      const currentX = Number(button.dataset.currentX || 50);
+      const currentY = Number(button.dataset.currentY || 50);
+      
+      const cols = 6;
+      const rows = 4;
+      const col = Math.max(0, Math.min(cols - 1, Math.floor(currentX / (100 / cols))));
+      const row = Math.max(0, Math.min(rows - 1, Math.floor(currentY / (100 / rows))));
+      
+      const snapped = {
+        x: (col + 0.5) * (100 / cols),
+        y: (row + 0.5) * (100 / rows),
+      };
+
+      button.style.setProperty("--x", `${snapped.x}%`);
+      button.style.setProperty("--y", `${snapped.y}%`);
+      button.style.transition = "left 300ms cubic-bezier(0.16, 1, 0.3, 1), top 300ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms ease, filter 180ms ease";
+      
+      setTimeout(() => {
+        button.style.transition = "";
+      }, 300);
+
+      saveProjectPosition(project.title, snapped);
 
       window.setTimeout(() => {
         button.dataset.wasDragged = "false";
@@ -466,10 +518,23 @@ function createActionButton(label, url) {
   return anchor;
 }
 
-function openProject(project) {
+function openProject(project, triggerElement = null) {
   closePanels();
 
   if (!projectPanel) return;
+
+  if (triggerElement) {
+    const rect = triggerElement.getBoundingClientRect();
+    projectPanel.style.setProperty("--origin-x", `${rect.left}px`);
+    projectPanel.style.setProperty("--origin-y", `${rect.top}px`);
+    projectPanel.style.setProperty("--origin-w", `${rect.width}px`);
+    projectPanel.style.setProperty("--origin-h", `${rect.height}px`);
+  } else {
+    projectPanel.style.removeProperty("--origin-x");
+    projectPanel.style.removeProperty("--origin-y");
+  }
+
+  triggerIslandNotification("📂", `Opening: ${project.title}`);
 
   projectTitle.textContent = project.title;
   projectCategory.textContent = project.category || "Project";
@@ -516,23 +581,39 @@ function openProject(project) {
 
 function closePanels() {
   panels.forEach((panel) => panel.classList.remove("is-open"));
+  document.querySelectorAll("[data-dock-item]").forEach((item) => {
+    item.classList.remove("is-active");
+  });
 }
 
-function openPanel(name) {
+function openPanel(name, triggerElement = null) {
   closePanels();
 
   const panel = document.querySelector(`[data-panel="${name}"]`);
-  if (panel) panel.classList.add("is-open");
+  if (panel) {
+    if (triggerElement) {
+      const rect = triggerElement.getBoundingClientRect();
+      panel.style.setProperty("--origin-x", `${rect.left}px`);
+      panel.style.setProperty("--origin-y", `${rect.top}px`);
+      panel.style.setProperty("--origin-w", `${rect.width}px`);
+      panel.style.setProperty("--origin-h", `${rect.height}px`);
+    } else {
+      panel.style.removeProperty("--origin-x");
+      panel.style.removeProperty("--origin-y");
+    }
+    panel.classList.add("is-open");
+    const labelMap = { about: "About Me", notes: "Notes", contact: "Contact Info" };
+    triggerIslandNotification("👤", `Opening: ${labelMap[name] || name}`);
+
+    // Set dock item active dot
+    const dockKey = name === "contact" ? "message" : name;
+    const dockItem = document.querySelector(`[data-dock-item="${dockKey}"]`);
+    if (dockItem) dockItem.classList.add("is-active");
+  }
 }
 
 function applyConfig() {
-  if (portfolioConfig.backgroundImage && background) {
-    background.style.backgroundImage = `
-      linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,.08) 48%, rgba(0,0,0,.36)),
-      url('${portfolioConfig.backgroundImage}'),
-      radial-gradient(circle at 50% 28%, #777, #252525 68%)
-    `;
-  }
+  // Background is now handled purely by CSS animations (fluid gradient)
 
   const messageLink = document.querySelector("[data-message-link]");
   const githubLink = document.querySelector("[data-github-link]");
@@ -550,14 +631,14 @@ function applyConfig() {
 
     item.innerHTML = `
       ${dockIconMarkup(key)}
-      <span>${label}</span>
+      <span class="sr-only">${label}</span>
     `;
   });
 }
 
 function setupPanelButtons() {
   document.querySelectorAll("[data-open-panel]").forEach((button) => {
-    button.addEventListener("click", () => openPanel(button.dataset.openPanel));
+    button.addEventListener("click", () => openPanel(button.dataset.openPanel, button));
   });
 
   document.querySelectorAll("[data-close-panel]").forEach((button) => {
@@ -585,7 +666,270 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closePanels();
 });
 
+let islandTimeout = null;
+
+function triggerIslandNotification(icon, text) {
+  const island = document.querySelector("[data-dynamic-island]");
+  const content = document.querySelector(".island-content");
+  if (!island || !content) return;
+
+  const iconEl = island.querySelector(".island-icon");
+  const textEl = island.querySelector(".island-text");
+
+  if (iconEl) iconEl.textContent = icon;
+  if (textEl) textEl.textContent = text;
+
+  island.classList.add("is-expanded");
+
+  if (islandTimeout) clearTimeout(islandTimeout);
+  islandTimeout = setTimeout(() => {
+    island.classList.remove("is-expanded");
+  }, 3200);
+}
+
+function setupDockLinkNotifications() {
+  const messageLink = document.querySelector("[data-message-link]");
+  const githubLink = document.querySelector("[data-github-link]");
+  const leetcodeLink = document.querySelector("[data-leetcode-link]");
+  const resumeLink = document.querySelector("[data-resume-link]");
+
+  if (messageLink) {
+    messageLink.addEventListener("click", () => triggerIslandNotification("✉️", "Opening Mail Client..."));
+  }
+  if (githubLink) {
+    githubLink.addEventListener("click", () => triggerIslandNotification("🐙", "Opening GitHub profile..."));
+  }
+  if (leetcodeLink) {
+    leetcodeLink.addEventListener("click", () => triggerIslandNotification("🧠", "Opening LeetCode profile..."));
+  }
+  if (resumeLink) {
+    resumeLink.addEventListener("click", () => triggerIslandNotification("📄", "Opening Resume PDF..."));
+  }
+}
+
+function setupClock() {
+  const clockEl = document.querySelector("[data-status-time]");
+  if (!clockEl) return;
+
+  function updateClock() {
+    const now = new Date();
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+
+    hours = hours < 10 ? "0" + hours : hours;
+    minutes = minutes < 10 ? "0" + minutes : minutes;
+
+    clockEl.textContent = `${hours}:${minutes}`;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+}
+
+function setupParallax() {
+  document.addEventListener("mousemove", (e) => {
+    if (window.matchMedia("(max-width: 860px)").matches) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * -30; // Inverse move
+    const y = (e.clientY / window.innerHeight - 0.5) * -30;
+    if (background) {
+      background.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }
+  });
+}
+
+function setupContextMenu() {
+  const contextMenu = document.getElementById("context-menu");
+  if (!contextMenu) return;
+
+  document.addEventListener("contextmenu", (e) => {
+    const appButton = e.target.closest(".project-app");
+    const dockIcon = e.target.closest("[data-dock-item]");
+    
+    if (appButton || dockIcon) {
+      e.preventDefault();
+      
+      let title = "";
+      let links = [];
+      
+      if (appButton) {
+        title = appButton.dataset.projectTitle;
+        const project = portfolioConfig.projects.find(p => p.title === title);
+        if (project) {
+          links.push({ label: "Open App", action: () => openProject(project, appButton) });
+          if (project.github) links.push({ label: "View on GitHub", url: project.github });
+          project.links.forEach(l => links.push({ label: l.label, url: l.url }));
+        }
+      } else if (dockIcon) {
+        title = dockIcon.textContent.trim();
+        links.push({ label: "Open " + title, action: () => dockIcon.click() });
+      }
+
+      contextMenu.innerHTML = `<div style="padding: 0.2rem 0.6rem; font-size: 0.75rem; color: #888; font-weight: 600;">${title}</div><div class="context-divider"></div>`;
+      
+      links.forEach(link => {
+        const item = document.createElement(link.url ? "a" : "button");
+        item.textContent = link.label;
+        if (link.url) {
+          item.href = link.url;
+          item.target = "_blank";
+        } else if (link.action) {
+          item.onclick = () => {
+            link.action();
+            contextMenu.classList.remove("is-open");
+          };
+        }
+        contextMenu.appendChild(item);
+      });
+
+      // Position
+      contextMenu.style.display = "flex";
+      let x = e.clientX;
+      let y = e.clientY;
+      if (x + 200 > window.innerWidth) x = window.innerWidth - 220;
+      if (y + 150 > window.innerHeight) y = window.innerHeight - 180;
+      contextMenu.style.left = `${x}px`;
+      contextMenu.style.top = `${y}px`;
+      
+      // Delay adding is-open for CSS transition
+      requestAnimationFrame(() => {
+        contextMenu.classList.add("is-open");
+      });
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".ios-context-menu")) {
+      contextMenu.classList.remove("is-open");
+    }
+  });
+}
+
+function setBadge(selector, count) {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  const icon = el.querySelector('.dock-icon, .project-icon');
+  if (icon) {
+    if (count > 0) {
+      icon.classList.add('has-badge');
+      icon.setAttribute('data-badge', count);
+    } else {
+      icon.classList.remove('has-badge');
+    }
+  }
+}
+
+function setupSwipeToDismiss() {
+  panels.forEach(panel => {
+    let startY = 0;
+    let currentY = 0;
+    
+    panel.addEventListener("touchstart", (e) => {
+      if (panel.scrollTop === 0) {
+        startY = e.touches[0].clientY;
+      } else {
+        startY = 0;
+      }
+      panel.style.transition = 'none';
+    }, {passive: true});
+
+    panel.addEventListener("touchmove", (e) => {
+      if (!startY) return;
+      currentY = e.touches[0].clientY;
+      const dy = currentY - startY;
+      if (dy > 0 && window.matchMedia("(max-width: 860px)").matches) {
+        panel.style.transform = `translateY(${dy}px)`;
+      }
+    }, {passive: true});
+
+    panel.addEventListener("touchend", (e) => {
+      if (!startY) return;
+      const dy = currentY - startY;
+      panel.style.transition = '';
+      if (dy > 120 && window.matchMedia("(max-width: 860px)").matches) {
+        closePanels();
+      }
+      panel.style.transform = '';
+      startY = 0;
+    });
+  });
+}
+
+function setupControlCenter() {
+  const cc = document.getElementById("control-center");
+  if (!cc) return;
+
+  const statusIcons = document.querySelector(".status-icons");
+  if (statusIcons) {
+    statusIcons.style.cursor = "pointer";
+    statusIcons.style.pointerEvents = "auto";
+    statusIcons.addEventListener("click", () => {
+      cc.classList.toggle("is-open");
+    });
+  }
+
+  let startY = 0;
+  let startX = 0;
+  document.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, {passive: true});
+  
+  document.addEventListener("touchend", (e) => {
+    if (startY < 40 && startX > window.innerWidth * 0.6) {
+      const dy = e.changedTouches[0].clientY - startY;
+      if (dy > 50) {
+        cc.classList.add("is-open");
+      }
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#control-center") && !e.target.closest(".status-icons")) {
+      cc.classList.remove("is-open");
+    }
+  });
+
+  const wallpaperBtn = document.getElementById("cc-wallpaper-btn");
+  if (wallpaperBtn) {
+    let themeIndex = 0;
+    const themes = [
+      "linear-gradient(to bottom right, #0a0a14, #182236)", // Default blue
+      "linear-gradient(to bottom right, #1a0b1c, #2a1222)", // Purple
+      "linear-gradient(to bottom right, #0b1a14, #122a22)"  // Green
+    ];
+    wallpaperBtn.addEventListener("click", () => {
+      themeIndex = (themeIndex + 1) % themes.length;
+      if (background) {
+        background.style.background = `
+          radial-gradient(circle at 10% 20%, rgba(131, 58, 180, 0.3) 0%, transparent 50%),
+          radial-gradient(circle at 90% 10%, rgba(29, 201, 253, 0.3) 0%, transparent 50%),
+          radial-gradient(circle at 50% 90%, rgba(252, 176, 69, 0.3) 0%, transparent 50%),
+          ${themes[themeIndex]}
+        `;
+        background.style.backgroundSize = "200% 200%";
+      }
+    });
+  }
+}
+
 applyConfig();
 renderProjects();
 setupPanelButtons();
 setupNotesTabs();
+setupClock();
+setupDockLinkNotifications();
+setupParallax();
+setupContextMenu();
+setupSwipeToDismiss();
+setupControlCenter();
+
+// Run on init
+setTimeout(() => {
+  setBadge('[data-dock-item="message"]', 1);
+  setBadge('[data-dock-item="notes"]', 3);
+}, 1000);
+
+// Expand dynamic island on landing
+setTimeout(() => {
+  triggerIslandNotification("⚡", "RaghuOS initialized.");
+}, 800);

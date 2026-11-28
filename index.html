@@ -1,223 +1,156 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="R Raghunesh portfolio." />
-  <title>R Raghunesh | AI Developer Portfolio</title>
-
-  <!-- Modern aesthetic fonts. Works online. Fallbacks are defined in CSS. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="CSS/style.css" />
-  <script src="JS/app.js" defer></script>
-</head>
-
-<body>
-  <main class="portfolio-shell" aria-label="R Raghunesh portfolio">
-    <!-- Change background from JS/app.js using portfolioConfig.backgroundImage -->
-    <div class="background" data-background aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="vignette" aria-hidden="true"></div>
-
-    <!-- Top-left identity widget -->
-    <aside class="identity-widget glass" aria-label="Portfolio identity">
-      <strong>R Raghunesh</strong>
-      <span>AI developer</span>
-      <span>Blending creativity  with AI</span>
-    </aside>
-
-    <!-- Project apps are rendered from JS/app.js -->
-    <section class="project-space" aria-label="Projects" data-project-space></section>
-
-    <!-- Bottom dock / bottom stack -->
-    <nav class="bottom-dock glass" aria-label="Portfolio links">
-      <button type="button" data-open-panel="about" data-dock-item="about">
-        About me
-      </button>
-
-      <button type="button" data-open-panel="notes" data-dock-item="notes">
-        Notes
-      </button>
-
-      <span class="dock-divider" aria-hidden="true">|</span>
-
-      <a data-message-link data-dock-item="message" href="mailto:raghuneshram@gmail.com">
-        Message me
-      </a>
-
-      <a data-github-link data-dock-item="github" href="https://github.com/rsraghu2528" target="_blank" rel="noreferrer">
-        GitHub
-      </a>
-
-      <a data-leetcode-link data-dock-item="leetcode" href="#" target="_blank" rel="noreferrer">
-        LeetCode
-      </a>
-
-      <a data-resume-link data-dock-item="resume" href="assets/resume/RS_Raghu_Resume.pdf" target="_blank" rel="noreferrer">
-        Resume
-      </a>
-    </nav>
-
-    <!-- Panels -->
-    <section class="panel-layer" aria-live="polite">
-      <!-- Project detail panel. Content is filled by JS/app.js -->
-      <article class="glass panel" data-panel="project" aria-label="Project details">
-        <button class="panel-close" type="button" data-close-panel aria-label="Close panel">
-          ×
-        </button>
-
-        <p class="panel-kicker" data-project-category></p>
-
-        <div class="panel-heading-row">
-          <div class="panel-project-icon" data-project-icon></div>
-
-          <div>
-            <h1 data-project-title></h1>
-            <p data-project-subtitle></p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b101a" />
+    <meta
+      name="description"
+      content="Explore R Raghunesh’s portfolio of AI systems for geospatial intelligence, offline retrieval, and automated media."
+    />
+    <title>R Raghunesh — AI Developer Portfolio</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff783c'/%3E%3Cpath d='m7 25 8-18h4l-8 18zm8 0 8-18h4l-8 18z' fill='%2311120f'/%3E%3C/svg%3E"
+    />
+    <script>
+      if (!location.hash && performance.getEntriesByType("navigation")[0]?.type === "navigate"
+          && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("opening-first-paint");
+      }
+    </script>
+    <style>
+      .opening-first-paint #opening-shade[hidden] { display: grid; }
+    </style>
+    <script type="module" src="./JS/lab.js"></script>
+  </head>
+  <body>
+    <div id="opening-shade" hidden>
+      <button type="button" id="open-portfolio">Scroll</button>
+    </div>
+    <a class="skip" href="#work">Skip to all projects</a>
+    <header>
+      <nav
+        class="frame flex items-center justify-between"
+        aria-label="Main navigation"
+      >
+        <a class="brand" href="#intro"
+          ><i class="mark" aria-hidden="true"></i>Raghunesh</a
+        >
+        <div class="nav-links">
+          <a href="#work">Work</a><a href="#about">About</a
+          ><a href="#contact">Contact</a>
+        </div>
+        <a
+          class="resume"
+          href="./assets/resume/resume.pdf"
+          target="_blank"
+          rel="noopener"
+          >Résumé <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <span id="intro" aria-hidden="true"></span>
+        <div class="frame hero-grid">
+          <div class="intro">
+            <p class="eyebrow identity"><img src="./assets/profile.jpeg" alt="" /> AI developer · VIT</p>
+            <h1>I’m<br /> <em>Raghunesh.</em></h1>
+            <p class="intro-copy">
+              I build AI systems that turn maps, documents, and audio into tools
+              people can use.
+            </p>
+            <a class="cta" href="#work" data-start-tour
+              >Explore my work <span aria-hidden="true">↓</span></a
+            >
           </div>
+          <div class="instrument" id="viewer">
+            <div class="viewport">
+              <div class="reticle"></div>
+              <div id="poster" aria-hidden="true"><img src="./assets/models/rs.webp" alt="" fetchpriority="high" /></div>
+              <div
+                id="stage"
+                role="img"
+                aria-label="Beveled RS monogram with cream faces and copper edges"
+              ></div>
+              <span class="corner tl"></span><span class="corner tr"></span
+              ><span class="corner bl"></span><span class="corner br"></span>
+              <div class="fig-caption" hidden>
+                Featured project <span id="fig">01</span> /
+                <b id="model-name"></b>
+              </div>
+              <button
+                id="pause"
+                class="motion"
+                aria-label="Pause automatic motion"
+              >
+                Ⅱ
+              </button>
+            </div>
+            <div class="instrument-foot">
+              <span id="scene-status" aria-live="polite"
+                >Initializing viewer</span
+              >
+              <div class="model-controls">
+                <button id="prev" aria-label="Previous chapter">‹</button
+                ><span id="count">Introduction</span
+                ><button id="next" aria-label="Next chapter">›</button>
+              </div>
+            </div>
+          </div>
+          <div id="stations" role="group" aria-label="Featured projects"></div>
         </div>
+      </section>
+      <section class="work frame" id="work">
+        <div class="section-heading">
+          <div>
+            
+            <h2>All projects<span>.</span></h2>
+          </div>
 
-        <p class="panel-description" data-project-description></p>
-
-        <div class="tag-row" data-project-tags></div>
-
-        <!-- GitHub, case study, demo, notes links are rendered here from JS/app.js -->
-        <div class="panel-actions" data-project-actions></div>
-      </article>
-
-      <!-- About panel -->
-      <article class="glass panel about-panel" data-panel="about" aria-label="About me">
-  <button class="panel-close" type="button" data-close-panel aria-label="Close panel">
-    ×
-  </button>
-
-  <div class="about-card">
-    <div class="about-top">
-      <img
-        class="about-photo"
-        src="assets/profile.jpeg"
-        alt="R Raghunesh profile photo"
-      />
-
-      <div class="about-details">
-        <div class="about-row">
-          <span>NAME</span>
-          <strong>R Raghunesh</strong>
         </div>
-
-        <div class="about-row">
-          <span>POSITION</span>
-          <strong>AI Developer</strong>
+        <div id="cards" class="card-grid"></div>
+      </section>
+      <section class="about frame" id="about">
+        <img src="./assets/profile.jpeg" alt="R Raghunesh" loading="lazy" />
+        <div>
+          <p class="eyebrow"><i></i> About the developer</p>
+          <h2>R Raghunesh<span>.</span></h2>
+          <p>
+            I’m an AI/ML and software development student at Vellore Institute
+            of Technology. My work spans offline language models, spatial data,
+            and tools for editing and rendering media.
+          </p>
+          <p>
+            Before building freelance media workflows, I worked with PostgreSQL
+            and Metabase as a data analytics intern at Learn Basics.
+          </p>
         </div>
-
-        <div class="about-row">
-          <span>MAIL</span>
-          <strong>
-            <a href="mailto:raghuneshram@gmail.com">raghuneshram@gmail.com</a>
-          </strong>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="frame footer-row">
+        <div>
+          <p class="eyebrow"><i></i> Contact</p>
+          <h2>Let’s build something<span>.</span></h2>
+          <a href="mailto:raghuneshram@gmail.com">raghuneshram@gmail.com ↗</a>
+        </div>
+        <div>
+          <a href="https://github.com/rsr-v0x">GitHub ↗</a><br /><a
+            href="https://linkedin.com/in/rsraghu2528"
+            >LinkedIn ↗</a
+          >
+          <p>© R Raghunesh 2026</p>
         </div>
       </div>
-    </div>
-
-    <div class="about-bio">
-  <p>
-    Hi, I'm <strong>R Raghunesh</strong>—an AI developer and student builder passionate about turning complex concepts into practical, product-focused solutions. I thrive at the intersection of artificial intelligence, automation, and full-stack development.
-  </p>
-
-  <p>
-    I enjoy building systems that blend creativity with cutting-edge technology. My work spans the entire stack—from engineering automated pipelines and machine learning simulations to developing IoT recording systems, productivity dashboards, and interactive web experiences. 
-  </p>
-
-  <p>
-    My current focus is leveling up my expertise in machine learning, full-stack engineering, and Data Structures & Algorithms (DSA). I am constantly looking for the next challenge that allows me to build impactful, portfolio-grade projects that solve real-world problems from the ground up.
-  </p>
-</div>
-  </div>
-</article>
-
-      <!-- Notes / experience panel -->
-      <article class="glass panel notes-panel" data-panel="notes" aria-label="Notes and experience">
-  <button class="panel-close" type="button" data-close-panel aria-label="Close panel">
-    ×
-  </button>
-
-  <div class="notes-layout">
-    <aside class="notes-sidebar" aria-label="Notes navigation">
-      <button class="notes-tab is-active" type="button" data-note-tab="experience">
-        <strong>Experience</strong>
-        <span>Leadership, projects, and technical work</span>
-      </button>
-
-      <button class="notes-tab" type="button" data-note-tab="about">
-        <strong>About</strong>
-        <span>Who I am and what I’m building</span>
-      </button>
-    </aside>
-
-    <section class="notes-content">
-      <article class="note-page is-active" data-note-page="experience">
-        <h1>Experience</h1>
-
-        <p>
-          I am an AI Developer and student builder dedicated to building intelligent, highly automated systems from concept to deployment.
-        </p>
-
-        <h2>Internships</h2>
-        <ul>
-          <li>Completed a Data Analytics Internship at Learn Basics from May 2025 to July 2025. Gained an in-depth insight into real-time databases, optimizing queries, and creating Metabase dashboards. Automated reports through LaTeX and utilized PostgreSQL.</li>
-          <li>Completed a Machine Learning Internship at Teachnook from October 2024 to December 2024. Gained hands-on experience with Python programming, data manipulation using NumPy and Pandas, and data visualization with Matplotlib. Implemented machine learning models using Scikit-Learn.</li>
-        </ul>
-
-        <h2>Technical Projects & AI Systems</h2>
-        <ul>
-          <li>Architected EchoForge, an end-to-end, autonomous media generation engine that algorithmically synchronizes audio and text to render dynamic lyrical videos. Engineered a zero-touch programmatic pipeline that entirely eliminates manual editing workflows to scale content production.</li>
-          <li>Built Aether AI, an agentic AI system that converts natural language design briefs into WCAG compliant typography, color palettes, and layout tokens. Utilized a multi-stage refinement loop with an LLM-based ReAct-style critic.</li>
-          <li>Built a Drug Efficacy Prediction Model using XGBoost, SHAP, FastAPI, and Python. Designed and trained a machine learning model to accurately predict drug efficacy and implemented SHAP to ensure interpretability. Deployed the predictive model as a scalable web service using FastAPI.</li>
-        </ul>
-
-        <h2>IoT & Patents</h2>
-        <ul>
-          <li>Filed a patent for a Smart Lecture Capture and Learning System. Invented an end-to-end IoT and AI system utilizing RFID-driven ESP32 controllers to automate lecture recording. Integrated this hardware with a backend machine learning pipeline that enhances audio and securely distributes AI-generated summaries via Firebase.</li>
-        </ul>
-
-        <h2>Leadership & People Management</h2>
-        <ul>
-          <li>Served as Outreach Head, demonstrating core competencies in leadership and people management.</li>
-          <li>Served as Photography Head for the nature club, organizing weekly community contests and improving coordination.</li>
-          <li>Maintained workflow consistency and time management through daily content creation.</li>
-        </ul>
-      </article>
-
-      <article class="note-page" data-note-page="about">
-        <h1>About</h1>
-
-        <p>
-          I'm R Raghunesh, an innovative and creative developer learning machine learning and data science. I am dedicated to building intelligent, highly automated systems from concept to deployment. Under my brand, Winsomegin, I focus on practical technology projects, automation, and building full-stack workflows.
-        </p>
-
-        <p>
-          My formal education includes pursuing a Bachelor of Technology at Vellore Institute of Technology (2023–present), maintaining a GPA of 8.48/10.0. 
-          <br>Prior to university, I completed my Class 12th State Board in 2023 with 94.5% and my Class 10th ICSE Board in 2021 with 97.5%.
-        </p>
-
-        <p>
-          I am continually strengthening my theoretical foundation, having earned a Machine Learning Specialization certificate from DeepLearning.AI and Stanford University. This rigorous 3-course series covered Supervised, Unsupervised, and Reinforcement Learning, giving me hands-on Python experience in training scalable architectures and hyperparameter tuning. 
-        </p>
-
-        <p>
-          Beyond my academic and professional work, I am currently developing a local-first AI operating system named DREC for personalized agentic workflows. When I step away from the keyboard, I clear my mind through distance running and tuning vehicle dynamics in F1 racing simulations.
-        </p>
-      </article>
-    </section>
-  </div>
-</article>
-    </section>
-  </main>
-</body>
+    </footer>
+    <dialog id="panel" aria-labelledby="project-title">
+      <div class="dialog-head">
+        <b id="dialog-label">Project archive</b
+        ><button id="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="panel-body"></div>
+    </dialog>
+  </body>
 </html>
