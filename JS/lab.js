@@ -98,25 +98,25 @@ const layout = new ResizeObserver(positionStops);
 layout.observe(hero);
 layout.observe($(".hero-grid"));
 
-// A wheel or trackpad burst advances once, including its inertial tail.
-let lastWheel = -Infinity, lockUntil = 0;
+// Bound each transition from its start so continuous wheel input can advance again.
+let lockUntil = 0, direction = 0;
 window.addEventListener("wheel", event => {
   if (event.ctrlKey || event.shiftKey || dialog.open || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
   const now = performance.now();
-  const continuing = now - lastWheel < 180 || now < lockUntil;
-  lastWheel = now;
+  const step = Math.sign(event.deltaY);
   const offsets = chapterOffsets();
   const workTop = $("#work").getBoundingClientRect().top + scrollY - $("header").offsetHeight;
-  if (scrollY > workTop + 2 || (scrollY >= workTop - 2 && event.deltaY > 0 && !continuing)) return;
+  if (scrollY > workTop + 2 || (scrollY >= workTop - 2 && event.deltaY > 0)) return;
   event.preventDefault();
-  if (continuing) return;
+  if (step === direction && now < lockUntil) return;
   const targets = [...offsets, workTop];
   const next = event.deltaY > 0 ? targets.find(y => y > scrollY + 2) : targets.reverse().find(y => y < scrollY - 2);
   if (next === undefined) return;
+  direction = step;
   lockUntil = now + (preference.matches ? 100 : 480);
   window.scrollTo({ top: next, behavior: preference.matches ? "instant" : "smooth" });
 }, { passive: false });
-startCursorTrail();
+startCursorTrail(opening);
 function sync() {
   pending = false;
   const distance = $("header").offsetHeight - hero.getBoundingClientRect().top;

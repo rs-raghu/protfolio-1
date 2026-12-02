@@ -737,6 +737,7 @@ dialog p {
 #opening-shade[hidden] { display: none; }
 #open-portfolio {
   position: relative;
+  z-index: 1;
   padding: 12px 20px;
   display: grid;
   justify-items: center;
@@ -761,7 +762,7 @@ dialog p {
   #opening-shade { display: none; }
 }
 
-.cursor-trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 101; }
+.cursor-trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 html.tour-snapping { scroll-snap-type: y mandatory; }
 .tour-stop, #work, #about, #contact { scroll-snap-align: start; scroll-snap-stop: always; }
 .tour-stop { position: absolute; width: 1px; height: 1px; pointer-events: none; }
