@@ -731,13 +731,12 @@ dialog p {
   z-index: 100;
   background: #000;
   display: grid;
-  justify-items: center;
-  align-items: end;
-  padding-bottom: max(5svh, env(safe-area-inset-bottom));
+  place-items: center;
   touch-action: pan-y;
 }
 #opening-shade[hidden] { display: none; }
 #open-portfolio {
+  position: relative;
   padding: 12px 20px;
   display: grid;
   justify-items: center;
@@ -746,6 +745,8 @@ dialog p {
   color: var(--fg);
 }
 #open-portfolio::after {
+  position: absolute;
+  top: 100%;
   content: "";
   width: 44px;
   height: 4px;
@@ -759,3 +760,10 @@ dialog p {
   .hero.enhanced { --opening-distance: 0px; }
   #opening-shade { display: none; }
 }
+
+.cursor-trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 101; }
+html.tour-snapping { scroll-snap-type: y mandatory; }
+.tour-stop, #work, #about, #contact { scroll-snap-align: start; scroll-snap-stop: always; }
+.tour-stop { position: absolute; width: 1px; height: 1px; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .cursor-trail { display: none; } }
+

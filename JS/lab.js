@@ -1,4 +1,5 @@
 import "../CSS/lab.css";
+import { startCursorTrail } from "./cursor-trail.js";
 import projects from "./catalog.json";
 const previews = ["rs", "beelo", "skyassist", "echoforge"].map(
   name => new URL(`../assets/models/${name}.webp`, import.meta.url).href,
@@ -75,9 +76,51 @@ function showChapter(index) {
 function travel() {
   return Math.max(1, hero.offsetHeight - $(".hero-grid").offsetHeight - introAnchor.offsetTop);
 }
+// Native snap stops also serve touch flings and keyboard scrolling.
+const stops = Array.from({ length: featured.length + 2 }, () => {
+  const marker = document.createElement("span");
+  marker.className = "tour-stop";
+  marker.setAttribute("aria-hidden", "true");
+  hero.append(marker);
+  return marker;
+});
+function chapterOffsets() {
+  return [0, ...scenes.map((_, i) => introAnchor.offsetTop + travel() * i / featured.length)];
+}
+function positionStops() {
+  chapterOffsets().forEach((y, i) => {
+    stops[i].style.top = (y - 1) + "px"; // Account for the header border.
+    stops[i].hidden = !introAnchor.offsetTop && i === 0;
+  });
+}
+positionStops();
+const layout = new ResizeObserver(positionStops);
+layout.observe(hero);
+layout.observe($(".hero-grid"));
+
+// A wheel or trackpad burst advances once, including its inertial tail.
+let lastWheel = -Infinity, lockUntil = 0;
+window.addEventListener("wheel", event => {
+  if (event.ctrlKey || event.shiftKey || dialog.open || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+  const now = performance.now();
+  const continuing = now - lastWheel < 180 || now < lockUntil;
+  lastWheel = now;
+  const offsets = chapterOffsets();
+  const workTop = $("#work").getBoundingClientRect().top + scrollY - $("header").offsetHeight;
+  if (scrollY > workTop + 2 || (scrollY >= workTop - 2 && event.deltaY > 0 && !continuing)) return;
+  event.preventDefault();
+  if (continuing) return;
+  const targets = [...offsets, workTop];
+  const next = event.deltaY > 0 ? targets.find(y => y > scrollY + 2) : targets.reverse().find(y => y < scrollY - 2);
+  if (next === undefined) return;
+  lockUntil = now + (preference.matches ? 100 : 480);
+  window.scrollTo({ top: next, behavior: preference.matches ? "instant" : "smooth" });
+}, { passive: false });
+startCursorTrail();
 function sync() {
   pending = false;
   const distance = $("header").offsetHeight - hero.getBoundingClientRect().top;
+  document.documentElement.classList.toggle("tour-snapping", $("#work").getBoundingClientRect().top > $("header").offsetHeight + 1);
   const reveal = introAnchor.offsetTop;
   const lift = reveal ? Math.min(1, Math.max(0, distance / reveal)) : 1;
   const covered = lift < 1;
